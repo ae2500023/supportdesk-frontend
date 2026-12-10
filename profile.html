@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>My profile</h1>
+
+  <div class="card">
+    <h3>Account details</h3>
+    <form id="profileForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="profileName">Username</label><br />
+          <input type="text" id="profileName" required />
+          <span class="error" id="profileNameErr"></span>
+        </div>
+        <div>
+          <label for="profileEmail">Email</label><br />
+          <input type="email" id="profileEmail" required />
+          <span class="error" id="profileEmailErr"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="profileRole">Role</label><br />
+          <input type="text" id="profileRole" readonly />
+        </div>
+        <div>
+          <label for="profileSince">Member since</label><br />
+          <input type="text" id="profileSince" readonly />
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Save changes</button>
+      <p id="profileMsg" class="error"></p>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
