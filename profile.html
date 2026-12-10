@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>My profile</h1>
+
+  <div class="card">
+    <h3>Account details</h3>
+    <form id="profileForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="profileName">Username</label><br />
+          <input type="text" id="profileName" required />
+          <span class="error" id="profileNameErr"></span>
+        </div>
+        <div>
+          <label for="profileEmail">Email</label><br />
+          <input type="email" id="profileEmail" required />
+          <span class="error" id="profileEmailErr"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="profileRole">Role</label><br />
+          <input type="text" id="profileRole" readonly />
+        </div>
+        <div>
+          <label for="profileSince">Member since</label><br />
+          <input type="text" id="profileSince" readonly />
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Save changes</button>
+      <p id="profileMsg" class="error"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Change password</h3>
+    <form id="passwordForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="currentPassword">Current password</label><br />
+          <input type="password" id="currentPassword" autocomplete="current-password" required />
+          <span class="error" id="currentPassErr"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="newPassword">New password</label><br />
+          <input type="password" id="newPassword" autocomplete="new-password" required />
+          <span class="error" id="newPassErr"></span>
+        </div>
+        <div>
+          <label for="confirmPassword">Confirm new password</label><br />
+          <input type="password" id="confirmPassword" autocomplete="new-password" required />
+          <span class="error" id="confirmPassErr"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Change password</button>
+      <p id="passwordMsg" class="error"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Theme</h3>
+    <label><input type="radio" name="theme" id="themeLight" value="light" /> Light</label>
+    <label><input type="radio" name="theme" id="themeDark" value="dark" /> Dark</label>
+    <p id="themeMsg" class="error"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
