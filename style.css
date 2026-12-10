@@ -513,3 +513,26 @@ body.dark td {
 body.dark .switch a {
   color: #8ecae6;
 }
+
+/* Small helper text under a field (password rules, remember me hint) */
+.hint {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Checkbox next to its label (the normal input rule would stretch it) */
+.input-group .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-group .checkbox-row input {
+  width: auto;
+}
+
+.input-group .checkbox-row label {
+  margin-bottom: 0;
+}
