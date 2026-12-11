@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>Users</h1>
+
+  <div class="card">
+    <form id="filterForm">
+      <div class="form-row">
+        <div>
+          <label for="searchText">Search username or email</label><br />
+          <input type="text" id="searchText" maxlength="100" />
+        </div>
+        <div>
+          <label for="roleFilter">Role</label><br />
+          <select id="roleFilter">
+            <option value="">All</option>
+            <option value="user">user</option>
+            <option value="agent">agent</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn">Filter</button>
+    </form>
+  </div>
+
+  <p id="usersMsg" class="error"></p>
+  <div id="userList"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="notifications.js"></script>
+<script src="admin-users.js"></script>
+</body>
+</html>

@@ -14,6 +14,42 @@
 
   <div id="ticketBox"></div>
 
+  <div id="staffBox" class="card" hidden>
+    <h3>Staff controls</h3>
+    <p id="staffMsg" class="staff-msg"></p>
+
+    <div class="staff-row">
+      <label for="statusSelect">Status</label>
+      <select id="statusSelect">
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+      </select>
+      <button type="button" id="saveStatusBtn" class="btn">Save status</button>
+    </div>
+
+    <div class="staff-row">
+      <label for="prioritySelect">Priority</label>
+      <select id="prioritySelect">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+      <button type="button" id="savePriorityBtn" class="btn">Save priority</button>
+    </div>
+
+    <!-- Only admins see this row (the server checks the role too) -->
+    <div class="staff-row" id="assignRow" hidden>
+      <label for="agentSelect">Assigned agent</label>
+      <select id="agentSelect">
+        <option value="">Unassigned</option>
+      </select>
+      <button type="button" id="saveAssignBtn" class="btn">Save agent</button>
+    </div>
+  </div>
+
   <div id="conversationBox" class="card" hidden>
     <h3>Conversation</h3>
     <div id="replyList"></div>
