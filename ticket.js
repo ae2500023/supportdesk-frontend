@@ -7,6 +7,9 @@ const ticketId = params.get("id");
 const ticketMsg = document.getElementById("ticketMsg");
 const replyErr = document.getElementById("replyErr");
 
+// Last values we drew, used by the refresh to see if anything changed
+let lastSeen = "";
+
 // Fixed class names only, so no ticket value goes into the class attribute
 function statusClass(status) {
   if (status === "Open") return "badge-open";
@@ -36,9 +39,43 @@ function renderTicket(t) {
   html += "<h3>Description</h3>";
   // pre-wrap in style.css keeps the line breaks of the description
   html += `<p class="ticket-text">${esc(t.DESCRIPTION)}</p>`;
+  // Only the customer who owns a resolved ticket can close it
+  if (currentUser.role === "customer" && t.STATUS === "Resolved") {
+    html += '<button type="button" id="closeBtn" class="btn">Close ticket</button> ';
+    html += '<span class="error" id="closeErr"></span>';
+  }
   html += "</div>";
 
   box.innerHTML = html;
+
+  const closeBtn = document.getElementById("closeBtn");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeTicket);
+  }
+}
+
+async function closeTicket() {
+  const closeErr = document.getElementById("closeErr");
+  closeErr.textContent = "";
+
+  try {
+    const res = await fetch(`${API}/tickets/${encodeURIComponent(ticketId)}/status`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ status: "Closed" })
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      loadTicket();
+    } else {
+      closeErr.textContent = data.message || "Could not close ticket";
+    }
+  } catch (err) {
+    console.error(err);
+    closeErr.textContent = "Could not reach the server";
+  }
 }
 
 function renderReplies(replies) {
@@ -66,11 +103,15 @@ function renderReplies(replies) {
   list.innerHTML = html;
 }
 
-async function loadTicket() {
-  ticketMsg.textContent = "";
+async function loadTicket(isRefresh) {
+  if (!isRefresh) {
+    ticketMsg.textContent = "";
+  }
 
   if (!ticketId) {
-    ticketMsg.textContent = "No ticket id in the address";
+    if (!isRefresh) {
+      ticketMsg.textContent = "No ticket id in the address";
+    }
     return;
   }
 
@@ -86,9 +127,19 @@ async function loadTicket() {
     }
     // 400, 403 and 404 show the message from the server
     if (!res.ok) {
-      ticketMsg.textContent = data.message || "Could not load ticket";
+      // A failed refresh keeps what is on the screen
+      if (!isRefresh) {
+        ticketMsg.textContent = data.message || "Could not load ticket";
+      }
       return;
     }
+
+    const t = data.data.ticket;
+    const seen = `${data.data.replies.length}|${t.STATUS}|${t.PRIORITY}|${t.UPDATED_AT}`;
+
+    // Nothing new, so do not redraw
+    if (isRefresh && seen === lastSeen) return;
+    lastSeen = seen;
 
     renderTicket(data.data.ticket);
     renderReplies(data.data.replies);
@@ -100,7 +151,9 @@ async function loadTicket() {
     document.getElementById("closedNote").hidden = !closed;
   } catch (err) {
     console.error(err);
-    ticketMsg.textContent = "Could not reach the server";
+    if (!isRefresh) {
+      ticketMsg.textContent = "Could not reach the server";
+    }
   }
 }
 
@@ -146,6 +199,13 @@ async function startPage() {
   currentUser = user;
   renderNav(user);
   loadTicket();
+
+  // Polling: the browser asks the server again every few seconds
+  // instead of keeping a WebSocket open. The refresh only redraws when
+  // something changed, so the reply box the user is typing in is not wiped.
+  setInterval(() => {
+    loadTicket(true);
+  }, 5000);
 }
 
 startPage();
