@@ -87,8 +87,6 @@ function showStaffPanel() {
   const isStaff = currentUser.role === "agent" || currentUser.role === "admin";
   if (!isStaff) return;
 
-  document.getElementById("staffBox").hidden = false;
-
   // Only admins may assign tickets
   if (currentUser.role === "admin") {
     document.getElementById("assignRow").hidden = false;
@@ -152,6 +150,11 @@ function syncStaffPanel(t) {
   document.getElementById("statusSelect").value = t.STATUS;
   document.getElementById("prioritySelect").value = t.PRIORITY;
   document.getElementById("agentSelect").value = t.ASSIGNED_TO ? String(t.ASSIGNED_TO) : "";
+
+  // Show the panel only once a ticket has really loaded
+  if (currentUser.role === "agent" || currentUser.role === "admin") {
+    document.getElementById("staffBox").hidden = false;
+  }
 }
 
 // part is "status", "priority" or "assign"
