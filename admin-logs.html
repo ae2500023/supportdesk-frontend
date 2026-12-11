@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity logs | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>Activity logs</h1>
+
+  <div class="card">
+    <form id="filterForm">
+      <label for="actionFilter">Action</label><br />
+      <select id="actionFilter">
+        <option value="">All</option>
+        <option value="REGISTER">REGISTER</option>
+        <option value="LOGIN_SUCCESS">LOGIN_SUCCESS</option>
+        <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+        <option value="LOGIN_BLOCKED">LOGIN_BLOCKED</option>
+        <option value="LOGOUT">LOGOUT</option>
+        <option value="PASSWORD_CHANGED">PASSWORD_CHANGED</option>
+        <option value="ROLE_CHANGED">ROLE_CHANGED</option>
+        <option value="USER_DEACTIVATED">USER_DEACTIVATED</option>
+        <option value="USER_REACTIVATED">USER_REACTIVATED</option>
+        <option value="CATEGORY_ADDED">CATEGORY_ADDED</option>
+        <option value="CATEGORY_RENAMED">CATEGORY_RENAMED</option>
+        <option value="CATEGORY_DELETED">CATEGORY_DELETED</option>
+        <option value="TICKET_ASSIGNED">TICKET_ASSIGNED</option>
+        <option value="TICKET_STATUS">TICKET_STATUS</option>
+        <option value="TICKET_PRIORITY">TICKET_PRIORITY</option>
+      </select>
+      <button type="submit" class="btn">Filter</button>
+      <button type="button" id="refreshBtn" class="btn">Refresh</button>
+    </form>
+  </div>
+
+  <p id="logsMsg" class="error"></p>
+  <div id="logList"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="notifications.js"></script>
+<script src="admin-logs.js"></script>
+</body>
+</html>
