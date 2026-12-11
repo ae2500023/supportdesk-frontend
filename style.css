@@ -536,3 +536,17 @@ body.dark .switch a {
 .input-group .checkbox-row label {
   margin-bottom: 0;
 }
+
+/* Ticket page: keep the line breaks the user typed */
+.ticket-text {
+  white-space: pre-wrap;
+}
+
+.reply {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+body.dark .reply {
+  border-bottom-color: #2e3d4d;
+}
