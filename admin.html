@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>Admin dashboard</h1>
+  <p id="statsMsg" class="error"></p>
+
+  <div class="stat-grid">
+    <div class="card stat-card">
+      <h3>Open</h3>
+      <p class="stat-number" id="statOpen">-</p>
+    </div>
+    <div class="card stat-card">
+      <h3>In Progress</h3>
+      <p class="stat-number" id="statInProgress">-</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Resolved</h3>
+      <p class="stat-number" id="statResolved">-</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Closed</h3>
+      <p class="stat-number" id="statClosed">-</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Total</h3>
+      <p class="stat-number" id="statTotal">-</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Unassigned</h3>
+      <p class="stat-number" id="statUnassigned">-</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Manage</h3>
+    <ul class="admin-links">
+      <li><a href="dashboard.html">All tickets</a></li>
+      <li><a href="admin-users.html">Users</a></li>
+      <li><a href="admin-categories.html">Categories</a></li>
+      <li><a href="admin-logs.html">Activity log</a></li>
+    </ul>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="notifications.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

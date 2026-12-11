@@ -635,3 +635,40 @@ body.dark .reply {
 body.dark .staff-msg {
   color: #8ecae6;
 }
+
+/* Admin dashboard cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #16324f;
+}
+
+body.dark .stat-number {
+  color: #8ecae6;
+}
+
+.admin-links {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-links li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
