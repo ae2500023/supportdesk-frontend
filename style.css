@@ -463,6 +463,70 @@ textarea {
   text-align: center;
 }
 
+.notif-wrap {
+  position: relative;
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.notif-wrap .bell {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 300px;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: white;
+  color: #16324f;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.notif-item {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.notif-item:hover {
+  background-color: #f0f4f8;
+}
+
+.notif-unread {
+  font-weight: bold;
+}
+
+.notif-empty {
+  padding: 10px;
+  margin: 0;
+}
+
+.notif-markall {
+  width: 100%;
+}
+
+body.dark .notif-dropdown {
+  background-color: #1c2733;
+  color: #e0e0e0;
+  border-color: #33414f;
+}
+
+body.dark .notif-item {
+  border-bottom-color: #33414f;
+}
+
+body.dark .notif-item:hover {
+  background-color: #26364a;
+}
+
 /* ---------- Dark mode (class "dark" on the body) ---------- */
 body.dark {
   background-color: #121a24;
@@ -535,4 +599,18 @@ body.dark .switch a {
 
 .input-group .checkbox-row label {
   margin-bottom: 0;
+}
+
+/* Ticket page: keep the line breaks the user typed */
+.ticket-text {
+  white-space: pre-wrap;
+}
+
+.reply {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+body.dark .reply {
+  border-bottom-color: #2e3d4d;
 }
