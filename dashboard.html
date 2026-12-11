@@ -10,10 +10,48 @@
 <nav id="navbar" class="navbar"></nav>
 
 <div class="page">
-  <h1 id="welcome">Dashboard</h1>
+  <h1 id="pageTitle">Tickets</h1>
+
   <div class="card">
-    <p>Your tickets will show here soon.</p>
+    <form id="filterForm">
+      <div class="form-row">
+        <div>
+          <label for="searchText">Search title</label><br />
+          <input type="text" id="searchText" maxlength="100" />
+        </div>
+        <div>
+          <label for="statusFilter">Status</label><br />
+          <select id="statusFilter">
+            <option value="">All</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div>
+          <label for="priorityFilter">Priority</label><br />
+          <select id="priorityFilter">
+            <option value="">All</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+        <div>
+          <label for="categoryFilter">Category</label><br />
+          <select id="categoryFilter">
+            <option value="">All</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn">Filter</button>
+    </form>
   </div>
+
+  <p id="listMsg" class="error"></p>
+  <div id="ticketList"></div>
 </div>
 
 <script src="config.js"></script>
