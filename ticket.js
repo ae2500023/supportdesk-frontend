@@ -6,9 +6,13 @@ const ticketId = params.get("id");
 
 const ticketMsg = document.getElementById("ticketMsg");
 const replyErr = document.getElementById("replyErr");
+const staffMsg = document.getElementById("staffMsg");
 
 // Last values we drew, used by the refresh to see if anything changed
 let lastSeen = "";
+
+// The ticket as the server last sent it, used to fill the staff selects
+let currentTicket = null;
 
 // Fixed class names only, so no ticket value goes into the class attribute
 function statusClass(status) {
@@ -78,6 +82,104 @@ async function closeTicket() {
   }
 }
 
+// Agents and admins see the panel. The server checks the role again on every PUT.
+function showStaffPanel() {
+  const isStaff = currentUser.role === "agent" || currentUser.role === "admin";
+  if (!isStaff) return;
+
+  document.getElementById("staffBox").hidden = false;
+
+  // Only admins may assign tickets
+  if (currentUser.role === "admin") {
+    document.getElementById("assignRow").hidden = false;
+    loadAgents();
+  }
+
+  document.getElementById("saveStatusBtn").addEventListener("click", () => {
+    const status = document.getElementById("statusSelect").value;
+    saveStaffChange("status", { status });
+  });
+
+  document.getElementById("savePriorityBtn").addEventListener("click", () => {
+    const priority = document.getElementById("prioritySelect").value;
+    saveStaffChange("priority", { priority });
+  });
+
+  document.getElementById("saveAssignBtn").addEventListener("click", () => {
+    const value = document.getElementById("agentSelect").value;
+    // Empty value means Unassigned, which is sent as null
+    let agentId = null;
+    if (value !== "") {
+      agentId = Number(value);
+    }
+    saveStaffChange("assign", { agentId });
+  });
+}
+
+// Fills the agent select with active agents only
+async function loadAgents() {
+  try {
+    const res = await fetch(`${API}/users?role=agent`, { credentials: "include" });
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      staffMsg.textContent = data.message || "Could not load agents";
+      return;
+    }
+
+    const select = document.getElementById("agentSelect");
+    let html = '<option value="">Unassigned</option>';
+    data.data.forEach((u) => {
+      if (u.IS_ACTIVE) {
+        html += `<option value="${esc(u.ID)}">${esc(u.USERNAME)}</option>`;
+      }
+    });
+    select.innerHTML = html;
+
+    // The ticket may have loaded before the list, so set the value again
+    if (currentTicket) {
+      select.value = currentTicket.ASSIGNED_TO ? String(currentTicket.ASSIGNED_TO) : "";
+    }
+  } catch (err) {
+    console.error(err);
+    staffMsg.textContent = "Could not reach the server";
+  }
+}
+
+// Keeps the three selects in step with the ticket after a load or a refresh
+function syncStaffPanel(t) {
+  currentTicket = t;
+  document.getElementById("statusSelect").value = t.STATUS;
+  document.getElementById("prioritySelect").value = t.PRIORITY;
+  document.getElementById("agentSelect").value = t.ASSIGNED_TO ? String(t.ASSIGNED_TO) : "";
+}
+
+// part is "status", "priority" or "assign"
+async function saveStaffChange(part, body) {
+  staffMsg.textContent = "";
+
+  try {
+    const res = await fetch(`${API}/tickets/${encodeURIComponent(ticketId)}/${part}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      // Reload the ticket first, then show the message from the server
+      await loadTicket();
+      staffMsg.textContent = data.message || "Saved";
+    } else {
+      staffMsg.textContent = data.message || "Could not save the change";
+    }
+  } catch (err) {
+    console.error(err);
+    staffMsg.textContent = "Could not reach the server";
+  }
+}
+
 function renderReplies(replies) {
   const list = document.getElementById("replyList");
 
@@ -135,7 +237,7 @@ async function loadTicket(isRefresh) {
     }
 
     const t = data.data.ticket;
-    const seen = `${data.data.replies.length}|${t.STATUS}|${t.PRIORITY}|${t.UPDATED_AT}`;
+    const seen = `${data.data.replies.length}|${t.STATUS}|${t.PRIORITY}|${t.ASSIGNED_TO}|${t.UPDATED_AT}`;
 
     // Nothing new, so do not redraw
     if (isRefresh && seen === lastSeen) return;
@@ -143,6 +245,7 @@ async function loadTicket(isRefresh) {
 
     renderTicket(data.data.ticket);
     renderReplies(data.data.replies);
+    syncStaffPanel(data.data.ticket);
     document.getElementById("conversationBox").hidden = false;
 
     // No new replies on a closed ticket
@@ -199,6 +302,7 @@ async function startPage() {
   currentUser = user;
   renderNav(user);
   startNotifications();
+  showStaffPanel();
   loadTicket();
 
   // Polling: the browser asks the server again every few seconds

@@ -614,3 +614,24 @@ body.dark .switch a {
 body.dark .reply {
   border-bottom-color: #2e3d4d;
 }
+
+/* Staff controls on the ticket page */
+.staff-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.staff-row label {
+  width: 120px;
+}
+
+.staff-msg {
+  color: #16324f;
+  margin-bottom: 10px;
+}
+
+body.dark .staff-msg {
+  color: #8ecae6;
+}
