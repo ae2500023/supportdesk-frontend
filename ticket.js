@@ -39,8 +39,8 @@ function renderTicket(t) {
   html += "<h3>Description</h3>";
   // pre-wrap in style.css keeps the line breaks of the description
   html += `<p class="ticket-text">${esc(t.DESCRIPTION)}</p>`;
-  // Only the customer who owns a resolved ticket can close it
-  if (currentUser.role === "customer" && t.STATUS === "Resolved") {
+  // Customers have the role "user". The server checks again that the ticket is theirs and is Resolved
+  if (currentUser.role === "user" && t.STATUS === "Resolved") {
     html += '<button type="button" id="closeBtn" class="btn">Close ticket</button> ';
     html += '<span class="error" id="closeErr"></span>';
   }
