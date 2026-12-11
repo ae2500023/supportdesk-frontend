@@ -1,4 +1,5 @@
 let currentUser = null;
+let categories = [];
 
 const catMsg = document.getElementById("catMsg");
 
@@ -6,6 +7,14 @@ const catMsg = document.getElementById("catMsg");
 function showMessage(text, ok) {
   catMsg.style.color = ok ? "green" : "";
   catMsg.innerText = text;
+}
+
+// The name is looked up from the categories list by id, because esc() does not escape quotes inside attributes
+function findCategoryName(id) {
+  for (const c of categories) {
+    if (String(c.ID) === String(id)) return c.NAME;
+  }
+  return "";
 }
 
 function renderCategories(categories) {
@@ -19,12 +28,12 @@ function renderCategories(categories) {
   let html = "<table><thead><tr><th>Name</th><th>Actions</th></tr></thead><tbody>";
 
   categories.forEach((c) => {
-    // The name is kept in data-name so the rename prompt can show the old name
+    // Only the id goes in the buttons; the old name is found again with findCategoryName
     html += "<tr>";
     html += `<td>${esc(c.NAME)}</td>`;
     html += "<td>";
-    html += `<button class="btn rename-btn" data-id="${esc(c.ID)}" data-name="${esc(c.NAME)}">Rename</button> `;
-    html += `<button class="btn btn-danger delete-btn" data-id="${esc(c.ID)}" data-name="${esc(c.NAME)}">Delete</button>`;
+    html += `<button class="btn rename-btn" data-id="${esc(c.ID)}">Rename</button> `;
+    html += `<button class="btn btn-danger delete-btn" data-id="${esc(c.ID)}">Delete</button>`;
     html += "</td></tr>";
   });
 
@@ -53,7 +62,8 @@ async function loadCategories() {
       return;
     }
 
-    renderCategories(data.data);
+    categories = data.data;
+    renderCategories(categories);
   } catch (err) {
     console.error(err);
     showMessage("Could not connect to server. Is the backend running?", false);
@@ -96,7 +106,7 @@ async function addCategory(e) {
 
 async function renameCategory(button) {
   // prompt() returns null when the admin presses Cancel
-  const newName = prompt("New name for this category:", button.dataset.name);
+  const newName = prompt("New name for this category:", findCategoryName(button.dataset.id));
   if (newName === null) return;
 
   try {
@@ -122,7 +132,7 @@ async function renameCategory(button) {
 }
 
 async function deleteCategory(button) {
-  if (!confirm(`Delete the category "${button.dataset.name}"? Its tickets will have no category.`)) return;
+  if (!confirm(`Delete the category "${findCategoryName(button.dataset.id)}"? Its tickets will have no category.`)) return;
 
   try {
     const res = await fetch(`${API}/categories/${encodeURIComponent(button.dataset.id)}`, {
