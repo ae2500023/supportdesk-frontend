@@ -1,6 +1,6 @@
 let currentUser = null;
 
-// Badge class names for the colours in style.css
+// Badge class names for the colours in style.css. Fixed names only, so no ticket value goes into the class attribute
 function statusClass(status) {
   if (status === "Open") return "badge-open";
   if (status === "In Progress") return "badge-progress";
@@ -9,7 +9,10 @@ function statusClass(status) {
 }
 
 function priorityClass(priority) {
-  return `badge-${String(priority).toLowerCase()}`;
+  if (priority === "Low") return "badge-low";
+  if (priority === "High") return "badge-high";
+  if (priority === "Urgent") return "badge-urgent";
+  return "badge-medium";
 }
 
 function setHeading(user) {
