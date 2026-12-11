@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New ticket | SupportDesk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<div class="page">
+  <h1>New ticket</h1>
+
+  <div class="card">
+    <form id="ticketForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="title">Title</label><br />
+          <input type="text" id="title" maxlength="150" required />
+          <span class="error" id="titleErr"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="category">Category</label><br />
+          <select id="category">
+            <option value="">No category</option>
+          </select>
+        </div>
+        <div>
+          <label for="priority">Priority</label><br />
+          <select id="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="description">Description</label><br />
+          <textarea id="description" rows="6" maxlength="5000" required></textarea>
+          <span class="error" id="descriptionErr"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Create ticket</button>
+      <p id="ticketMsg" class="error"></p>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="new-ticket.js"></script>
+</body>
+</html>
