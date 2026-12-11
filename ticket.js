@@ -198,6 +198,7 @@ async function startPage() {
 
   currentUser = user;
   renderNav(user);
+  startNotifications();
   loadTicket();
 
   // Polling: the browser asks the server again every few seconds

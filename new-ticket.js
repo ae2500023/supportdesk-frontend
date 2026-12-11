@@ -81,6 +81,7 @@ async function startPage() {
   if (!requireRole(user, ["user"])) return;
 
   renderNav(user);
+  startNotifications();
   loadCategories();
 }
 

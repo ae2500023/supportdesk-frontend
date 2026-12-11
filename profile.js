@@ -65,6 +65,7 @@ document.getElementById("profileForm").addEventListener("submit", async (e) => {
       // show the new name in the navbar without reloading
       currentUser.username = data.data.username;
       renderNav(currentUser);
+      startNotifications();
     } else {
       profileMsg.style.color = "";
       profileMsg.innerText = data.message || "Could not update profile";
@@ -189,6 +190,7 @@ async function startPage() {
   if (!currentUser) return;
 
   renderNav(currentUser);
+  startNotifications();
   showTheme(currentUser.theme);
   loadProfile();
 }

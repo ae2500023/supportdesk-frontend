@@ -125,6 +125,7 @@ async function startPage() {
 
   currentUser = user;
   renderNav(user);
+  startNotifications();
   setHeading(user);
 
   document.getElementById("filterForm").addEventListener("submit", (e) => {
