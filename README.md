@@ -10,9 +10,9 @@ Author: Ali EL-Maghrabi
 | --- | --- |
 | index.html | Everyone (landing page) |
 | signup.html, login.html | Visitors who are not logged in |
-| dashboard.html | Any logged in user. Customers see their own tickets, agents and admins see all tickets |
+| dashboard.html | Any logged in user. Customers see their own tickets, agents see the tickets assigned to them, admins see all tickets |
 | new-ticket.html | Customers (role user) |
-| ticket.html | The customer who owns the ticket, agents and admins. Staff also get controls for status, priority and assignee |
+| ticket.html | The customer who owns the ticket, the agent it is assigned to, and admins. Agents and admins can change the status and priority. Only admins can assign the ticket to an agent |
 | profile.html | Any logged in user (username, email, password, dark mode) |
 | admin.html | Admin only (ticket counts) |
 | admin-users.html | Admin only (change roles, activate or deactivate users) |
