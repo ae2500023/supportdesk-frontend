@@ -673,3 +673,8 @@ body.dark .stat-number {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* a class rule that sets display beats the browser's own hidden style, so this rule puts it back; it must stay last so it wins the tie */
+[hidden] {
+  display: none;
+}
